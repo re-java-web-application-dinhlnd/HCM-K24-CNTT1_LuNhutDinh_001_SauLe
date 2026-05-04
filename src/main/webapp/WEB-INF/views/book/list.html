@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      table, td, th {
+        border: 1px solid #333;
+        padding: 8px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th {
+        background-color: #4472C4;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+      .search-form {
+        margin-bottom: 15px;
+      }
+      .search-form input[type="text"] {
+        padding: 6px;
+        width: 300px;
+      }
+      .search-form button {
+        padding: 6px 15px;
+      }
+      .btn-add {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-bottom: 15px;
+      }
+      .btn-edit {
+        padding: 4px 10px;
+        background-color: #ffc107;
+        color: black;
+        text-decoration: none;
+        border-radius: 3px;
+      }
+      .btn-delete {
+        padding: 4px 10px;
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .empty-msg {
+        color: saddlebrown;
+        font-style: italic;
+      }
+    </style>
+</head>
+<body>
+<h2>Quản lý Sách - Thư viện</h2>
+
+<form class="search-form" th:action="@{/books}" method="get">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tiêu đề hoặc tác giả...">
+    <button type="submit">Tìm kiếm</button>
+    <a th:href="@{/books}">Xóa bộ lọc</a>
+</form>
+
+<a class="btn-add" th:href="@{/books/add}">+ Thêm sách mới</a>
+
+<p th:if="${#lists.isEmpty(books)}" class="empty-msg">Thư viện chưa có cuốn sách nào.</p>
+
+<table th:unless="${#lists.isEmpty(books)}">
+  <thead>
+    <tr>
+      <th>STT</th>
+      <th>Tiêu đề</th>
+      <th>Tác giả</th>
+      <th>Thể loại</th>
+      <th>Năm XB</th>
+      <th>Số trang</th>
+      <th>Nhà XB</th>
+      <th>Thao tác</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="book, iterStat : ${books}">
+      <td th:text="${iterStat.count}"></td>
+      <td th:text="${book.title}"></td>
+      <td th:text="${book.author}"></td>
+      <td th:text="${book.genre}"></td>
+      <td th:text="${book.year}"></td>
+      <td th:text="${book.pages}"></td>
+      <td th:text="${book.publisher}"></td>
+      <td>
+        <a class="btn-edit" th:href="@{/books/edit/{id}(id=${book.id})}">Sửa</a>
+        <a class="btn-delete" th:href="@{/books/delete/{id}(id=${book.id})}" onclick="return confirm('Bạn có chắc muốn xóa sách này?')">Xóa</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
